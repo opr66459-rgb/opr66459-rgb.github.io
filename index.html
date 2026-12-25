@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#27365a">
-<meta name="claude:search" content="A crossword-style cross math puzzle game with Hinglish instructions. Place number tiles into interlocking equations, earn score, keep your three hearts and climb stages from easy to hard. Yellow tiles with green answers, like a math crossword.">
+<meta name="claude:search" content="A crossword-style cross math puzzle game with English instructions. Place number tiles into interlocking equations, earn score, keep your three hearts and climb stages from easy to hard. Yellow tiles with green answers, like a math crossword.">
 <style>
 :root{box-sizing:border-box;color-scheme:light;--bg:#f1f3f7;--card:#fff;--ink:#27365a;--tile:#ffeeb5;--line:#222;--blank:#e0f6f8;--num:#111;--ok:#12893a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111827;--card:#1b2438;--ink:#e7ecf8;--tile:#e9d58c;--line:#05070c;--blank:#c5e9ee}}
@@ -28,22 +28,30 @@ button{font:700 1rem system-ui,sans-serif;color:var(--ink);background:var(--card
 #bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px}
 #bank button{min-width:56px;font-size:1.3rem;background:var(--tile);color:var(--num);border-color:var(--line)}
 #msg{min-height:1.4em;font-weight:700;margin:8px}
+dialog{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;width:min(320px,92vw);text-align:center}
+input{font:1rem system-ui;padding:8px;width:100%;border-radius:8px;border:2px solid var(--ink)}
+#av button{font-size:1.5rem;margin:3px;padding:6px}
+#av .on{background:var(--tile)}
 </style>
 </head>
 <body>
 <main>
 <h1 style="font-size:1.4rem;margin:4px">Crossmath Genius</h1>
+<p style="margin:4px"><button id="me"></button></p>
 <header>
-<button id="redo" aria-label="Naya puzzle">↻</button>
+<button id="redo" aria-label="New puzzle">↻</button>
 <div>Stage<b id="st"></b></div><div>Score<b id="sc"></b></div>
 <button id="hint">Hint</button>
 </header>
 <div class="card"><div class="top"><span id="diff"></span><span id="hearts"></span></div><div id="board"></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="bank"></div>
-<p><button id="next" hidden></button> <button id="reset">Stage 1 se shuru</button></p>
+<p><button id="next" hidden></button> <button id="reset">Restart from Stage 1</button></p>
 <p><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
 </main>
+<dialog id="prof"><h2>My Profile</h2>
+<input id="nm" maxlength="15" placeholder="Enter your name" aria-label="Name">
+<div id="av"></div><p id="stats"></p><button id="close">Save</button></dialog>
 <script>
 const $=id=>document.getElementById(id),W=11,H=13;
 let stage=1,score=0,begin=0,cells,eqs,blanks,bank,sel,lives,over;
@@ -99,7 +107,7 @@ function start(){
   const want=Math.round(nums.length*(stage<=10?.4:.55));
   for(const k of nums)if(blanks.size<want&&solvable([...blanks,k]))blanks.add(k);
   bank=[...blanks].map(k=>cells[k].v).sort((a,b)=>a-b);
-  sel=Math.min(...blanks);$('msg').textContent='Khali box chunein, phir sahi number dabayein';$('next').hidden=true;draw();
+  sel=Math.min(...blanks);$('msg').textContent='Select an empty box, then tap the correct number';$('next').hidden=true;draw();
 }
 function draw(wrong){
   $('st').textContent=stage;$('sc').textContent=score;
@@ -112,7 +120,7 @@ function draw(wrong){
     el.className='c'+(gap||cells[k].done?' b':'')+(k===sel&&!over?' sel':'')+(k===wrong?' no':'');
     el.textContent=gap?'':cells[k].v;
     el.style.gridArea=(Math.floor(k/W)-top+1)+' / '+(k%W+1);
-    if(gap){el.setAttribute('aria-label','Khali box');el.onclick=()=>{sel=k;draw()}}
+    if(gap){el.setAttribute('aria-label','Empty box');el.onclick=()=>{sel=k;draw()}}
     B.appendChild(el);
   }
   const K=$('bank');K.innerHTML='';
@@ -121,16 +129,16 @@ function draw(wrong){
 function place(n){
   if(over)return;
   if(cells[sel].v!==n){
-    lives--;$('msg').textContent='Galat number';
-    if(!lives){over=true;score=begin;$('msg').textContent='Dil khatam, dobara koshish karein';$('next').textContent='Phir se khelein';$('next').hidden=false}
+    lives--;$('msg').textContent='Wrong number';
+    if(!lives){over=true;score=begin;$('msg').textContent='No hearts left, try again';$('next').textContent='Play again';$('next').hidden=false}
     return draw(sel);
   }
   score+=10;fill(n);
 }
 function fill(n){
-  blanks.delete(sel);cells[sel].done=true;bank.splice(bank.indexOf(n),1);$('msg').textContent='Sahi!';
+  blanks.delete(sel);cells[sel].done=true;bank.splice(bank.indexOf(n),1);$('msg').textContent='Correct!';
   if(blanks.size)sel=Math.min(...blanks);
-  else{over=true;score+=50;stage++;save();$('msg').textContent='Shabash! Stage poora 🎉';$('next').textContent='Agla stage';$('next').hidden=false}
+  else{over=true;score+=50;stage++;prof.won++;prof.best=Math.max(prof.best,stage);save();showProf();$('msg').textContent='Well done! Stage complete 🎉';$('next').textContent='Next stage';$('next').hidden=false}
   draw();
 }
 $('hint').onclick=()=>{if(!over){score=Math.max(0,score-5);fill(cells[sel].v)}};
@@ -138,6 +146,19 @@ $('redo').onclick=()=>{score=begin;start()};
 $('next').onclick=start;
 $('reset').onclick=()=>{stage=1;score=0;save();start()};
 start();
+let prof={name:'',av:'🙂',best:1,won:0};
+try{Object.assign(prof,JSON.parse(localStorage.getItem('cm-profile')))}catch(e){}
+function showProf(){
+  prof.best=Math.max(prof.best,stage);
+  try{localStorage.setItem('cm-profile',JSON.stringify(prof))}catch(e){}
+  $('me').textContent=prof.av+' '+(prof.name||'My Profile');
+  $('av').innerHTML='';
+  ['🙂','😎','🤓','🦁','🐯','🚀'].forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a==prof.av?'on':'';b.onclick=()=>{prof.av=a;prof.name=$('nm').value.trim();showProf()};$('av').appendChild(b)});
+  $('stats').innerHTML='Current stage: '+stage+'<br>Best stage: '+prof.best+'<br>Stages completed: '+prof.won+'<br>Score: '+score;
+}
+$('me').onclick=()=>{$('nm').value=prof.name;showProf();$('prof').showModal()};
+$('close').onclick=()=>{prof.name=$('nm').value.trim();showProf();$('prof').close()};
+showProf();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
