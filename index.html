@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossmath Genius</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#27365a">
+<meta name="claude:search" content="A crossword-style cross math puzzle game with Hinglish instructions. Place number tiles into interlocking equations, earn score, keep your three hearts and climb stages from easy to hard. Yellow tiles with green answers, like a math crossword.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#f1f3f7;--card:#fff;--ink:#27365a;--tile:#ffeeb5;--line:#222;--blank:#e0f6f8;--num:#111;--ok:#12893a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111827;--card:#1b2438;--ink:#e7ecf8;--tile:#e9d58c;--line:#05070c;--blank:#c5e9ee}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111827;--card:#1b2438;--ink:#e7ecf8;--tile:#e9d58c;--line:#05070c;--blank:#c5e9ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;text-align:center}
+main{max-width:430px;margin:auto;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:8px 12px;border-radius:14px}
+header b{display:block;font-size:1.6rem}
+button{font:700 1rem system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px}
+.card{background:var(--card);border-radius:16px;margin:8px 0;padding:10px 6px}
+.top{display:flex;justify-content:space-between;padding:0 8px 8px}
+#board{display:grid;grid-template-columns:repeat(11,1fr);grid-auto-rows:min(34px,calc((100vw - 28px)/11))}
+.c{display:flex;align-items:center;justify-content:center;background:var(--tile);color:var(--num);border:1px solid var(--line);font-weight:700;font-size:clamp(.8rem,4vw,1.1rem);padding:0;border-radius:0}
+.b{background:var(--blank);color:var(--ok)}
+.sel{border:3px solid #e8590c;box-shadow:0 0 8px #e8590c}
+.no{background:#ff9b9b}
+#bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px}
+#bank button{min-width:56px;font-size:1.3rem;background:var(--tile);color:var(--num);border-color:var(--line)}
+#msg{min-height:1.4em;font-weight:700;margin:8px}
+</style>
+</head>
+<body>
+<main>
+<h1 style="font-size:1.4rem;margin:4px">Crossmath Genius</h1>
+<header>
+<button id="redo" aria-label="Naya puzzle">↻</button>
+<div>Stage<b id="st"></b></div><div>Score<b id="sc"></b></div>
+<button id="hint">Hint</button>
+</header>
+<div class="card"><div class="top"><span id="diff"></span><span id="hearts"></span></div><div id="board"></div></div>
+<p id="msg" aria-live="polite"></p>
+<div id="bank"></div>
+<p><button id="next" hidden></button> <button id="reset">Stage 1 se shuru</button></p>
+<p><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),W=11,H=13;
+let stage=1,score=0,begin=0,cells,eqs,blanks,bank,sel,lives,over;
+try{const s=JSON.parse(localStorage.getItem('cm-save'));if(s){stage=s.stage||1;score=s.score||0}}catch(e){}
+const save=()=>{try{localStorage.setItem('cm-save',JSON.stringify({stage,score}))}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),one=a=>a[rnd(0,a.length-1)];
+const max=()=>stage<=10?12+stage:stage<=25?30:50;
+// make a op b = c with value v at number position p
+function equation(v,p){
+  const o=one(stage<3?['+','−']:['+','−','×','÷']),m=max(),t=Math.min(12,4+Math.floor(stage/3));
+  let a,b,c;
+  const div=n=>{const d=[];for(let i=2;i<n;i++)if(n%i==0)d.push(i);return d.length?one(d):0};
+  if(v===null){v=rnd(2,m);p=1}
+  if(o=='+'){if(p==2){if(v<2)return;a=rnd(1,v-1);b=v-a}else{const n=rnd(1,m);a=p?n:v;b=p?v:n}c=a+b}
+  if(o=='−'){if(p==0){if(v<2)return;a=v;b=rnd(1,v-1)}else{b=p==1?v:rnd(1,m);a=b+(p==2?v:rnd(1,m))}c=a-b}
+  if(o=='×'){if(p==2){a=div(v);if(!a)return;b=v/a}else{const n=rnd(2,t);a=p?n:v;b=p?v:n}c=a*b}
+  if(o=='÷'){if(p==0){a=v;b=div(v);if(!b)return}else{b=p==1?v:rnd(2,t);a=b*(p==2?v:rnd(2,t))}if(b<2)return;c=a/b}
+  if([a,b,c].some(n=>n<1||n>200))return;
+  return[a,o,b,'=',c];
+}
+function build(){
+  const want=Math.min(3+Math.ceil(stage/2),9);
+  let best;
+  for(let t=0;t<60&&(!best||best.eqs.length<want);t++){
+    const g={},list=[];
+    const put=(r,c,h,w)=>{const ids=[];w.forEach((v,i)=>{const k=(r+(h?0:i))*W+c+(h?i:0);g[k]=g[k]||{v,dir:''};g[k].dir+=h?'h':'v';if(i%2==0)ids.push(k)});list.push(ids.concat(w[1]))};
+    put(rnd(0,4),rnd(0,6),true,equation(null));
+    for(let n=0;n<600&&list.length<want;n++){
+      const k=+one(Object.keys(g)),x=g[k];
+      if(typeof x.v!='number'||x.dir.length>1)continue;
+      const h=x.dir=='v',p=rnd(0,2),r=Math.floor(k/W)-(h?0:p*2),c=k%W-(h?p*2:0);
+      if(r<0||c<0||r+(h?0:4)>=H||c+(h?4:0)>=W)continue;
+      const at=(y,z)=>y>=0&&z>=0&&y<H&&z<W&&g[y*W+z];
+      let free=!at(r-(h?0:1),c-(h?1:0))&&!at(r+(h?0:5),c+(h?5:0));
+      for(let i=0;i<5&&free;i++){const y=r+(h?0:i),z=c+(h?i:0);if(i==p*2)continue;if(at(y,z)||at(y-(h?1:0),z-(h?0:1))||at(y+(h?1:0),z+(h?0:1)))free=false}
+      if(!free)continue;
+      const w=equation(x.v,p);
+      if(w)put(r,c,h,w);
+    }
+    if(!best||list.length>best.eqs.length)best={g,eqs:list};
+  }
+  cells=best.g;eqs=best.eqs;
+}
+// every blank can be worked out step by step, so there is only one answer
+function solvable(set){
+  const u=new Set(set);let moved=true;
+  while(moved){moved=false;for(const e of eqs){const m=e.slice(0,3).filter(k=>u.has(k));if(m.length==1){u.delete(m[0]);moved=true}}}
+  return !u.size;
+}
+function start(){
+  build();begin=score;lives=3;over=false;blanks=new Set();
+  const nums=Object.keys(cells).map(Number).filter(k=>typeof cells[k].v=='number').sort(()=>Math.random()-.5);
+  const want=Math.round(nums.length*(stage<=10?.4:.55));
+  for(const k of nums)if(blanks.size<want&&solvable([...blanks,k]))blanks.add(k);
+  bank=[...blanks].map(k=>cells[k].v).sort((a,b)=>a-b);
+  sel=Math.min(...blanks);$('msg').textContent='Khali box chunein, phir sahi number dabayein';$('next').hidden=true;draw();
+}
+function draw(wrong){
+  $('st').textContent=stage;$('sc').textContent=score;
+  $('diff').textContent=stage<=10?'Easy':stage<=25?'Medium':'Hard';
+  $('hearts').textContent='❤️'.repeat(lives);
+  const keys=Object.keys(cells).map(Number),top=Math.min(...keys.map(k=>Math.floor(k/W)));
+  const B=$('board');B.innerHTML='';
+  for(const k of keys){
+    const gap=blanks.has(k),el=document.createElement(gap?'button':'div');
+    el.className='c'+(gap||cells[k].done?' b':'')+(k===sel&&!over?' sel':'')+(k===wrong?' no':'');
+    el.textContent=gap?'':cells[k].v;
+    el.style.gridArea=(Math.floor(k/W)-top+1)+' / '+(k%W+1);
+    if(gap){el.setAttribute('aria-label','Khali box');el.onclick=()=>{sel=k;draw()}}
+    B.appendChild(el);
+  }
+  const K=$('bank');K.innerHTML='';
+  if(!over)bank.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>place(n);K.appendChild(b)});
+}
+function place(n){
+  if(over)return;
+  if(cells[sel].v!==n){
+    lives--;$('msg').textContent='Galat number';
+    if(!lives){over=true;score=begin;$('msg').textContent='Dil khatam, dobara koshish karein';$('next').textContent='Phir se khelein';$('next').hidden=false}
+    return draw(sel);
+  }
+  score+=10;fill(n);
+}
+function fill(n){
+  blanks.delete(sel);cells[sel].done=true;bank.splice(bank.indexOf(n),1);$('msg').textContent='Sahi!';
+  if(blanks.size)sel=Math.min(...blanks);
+  else{over=true;score+=50;stage++;save();$('msg').textContent='Shabash! Stage poora 🎉';$('next').textContent='Agla stage';$('next').hidden=false}
+  draw();
+}
+$('hint').onclick=()=>{if(!over){score=Math.max(0,score-5);fill(cells[sel].v)}};
+$('redo').onclick=()=>{score=begin;start()};
+$('next').onclick=start;
+$('reset').onclick=()=>{stage=1;score=0;save();start()};
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
