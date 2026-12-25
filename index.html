@@ -32,12 +32,34 @@ dialog{background:var(--card);color:var(--ink);border:2px solid var(--ink);borde
 input{font:1rem system-ui;padding:8px;width:100%;border-radius:8px;border:2px solid var(--ink)}
 #av button{font-size:1.5rem;margin:3px;padding:6px}
 #av .on{background:var(--tile)}
+#home{display:none}
+.home>:not(h1,#home,dialog){display:none}
+.home>#home{display:flex;flex-direction:column;gap:16px;margin:48px 12px 20px}
+.home>p:has(#me){display:block}
+main:not(.home)>p:has(#me){display:none}
+#home button{font-size:1.3rem;padding:24px;border-radius:16px;background:var(--tile);color:#111}
+#me{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:12px;padding:12px;border:0;border-radius:40px;background:#27365a;color:#fff;text-align:left}
+#me i{font:normal 2rem system-ui;background:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+#me small{display:block;opacity:.8;font-weight:400}
+dialog#prof{padding:0 14px 14px;border:0;border-radius:24px;overflow-x:hidden}
+#prof h2{background:#27365a;color:#fff;margin:0 -14px;padding:16px 0 52px;font-size:1.2rem}
+#big{width:88px;height:88px;margin:-44px auto 12px;border-radius:50%;background:#ffeeb5;border:4px solid var(--card);font-size:3rem;display:flex;align-items:center;justify-content:center}
+#prof input{text-align:center;border-width:0 0 2px;border-radius:0;background:transparent;color:inherit}
+#av{display:flex;justify-content:space-between;margin:12px 0}
+#av button{font-size:1.3rem;margin:0;padding:0;width:40px;height:40px;border-radius:50%;border:2px solid transparent}
+#av .on{border-color:#e8590c}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stats div{background:var(--blank);color:#111;border-radius:14px;padding:10px;font-size:.8rem}
+#stats b{display:block;font-size:1.5rem}
+#close{width:100%;background:#27365a;color:#fff;border:0;padding:12px}
 </style>
 </head>
 <body>
-<main>
+<main class="home">
 <h1 style="font-size:1.4rem;margin:4px">Crossmath Genius</h1>
+<div id="home"><button id="normal"></button><button id="daily"></button></div>
 <p style="margin:4px"><button id="me"></button></p>
+<p style="margin:4px"><button id="back">🏠 Home</button></p>
 <header>
 <button id="redo" aria-label="New puzzle">↻</button>
 <div>Stage<b id="st"></b></div><div>Score<b id="sc"></b></div>
@@ -49,19 +71,24 @@ input{font:1rem system-ui;padding:8px;width:100%;border-radius:8px;border:2px so
 <p><button id="next" hidden></button> <button id="reset">Restart from Stage 1</button></p>
 <p><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
 </main>
-<dialog id="prof"><h2>My Profile</h2>
+<dialog id="prof"><h2>My Profile</h2><div id="big"></div>
 <input id="nm" maxlength="15" placeholder="Enter your name" aria-label="Name">
-<div id="av"></div><p id="stats"></p><button id="close">Save</button></dialog>
+<div id="av"></div><div id="stats"></div><button id="close">Save</button></dialog>
 <script>
 const $=id=>document.getElementById(id),W=11,H=13;
 let stage=1,score=0,begin=0,cells,eqs,blanks,bank,sel,lives,over;
 try{const s=JSON.parse(localStorage.getItem('cm-save'));if(s){stage=s.stage||1;score=s.score||0}}catch(e){}
+let daily=false,R=Math.random,day='',dl={last:'',streak:0};
+try{Object.assign(dl,JSON.parse(localStorage.getItem('cm-daily')))}catch(e){}
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const lv=()=>daily?12:stage;
+function seeded(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=h+0x6D2B79F5>>>0;let x=Math.imul(h^h>>>15,h|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}}
 const save=()=>{try{localStorage.setItem('cm-save',JSON.stringify({stage,score}))}catch(e){}};
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),one=a=>a[rnd(0,a.length-1)];
-const max=()=>stage<=10?12+stage:stage<=25?30:50;
+const rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),one=a=>a[rnd(0,a.length-1)];
+const max=()=>lv()<=10?12+lv():lv()<=25?30:50;
 // make a op b = c with value v at number position p
 function equation(v,p){
-  const o=one(stage<3?['+','−']:['+','−','×','÷']),m=max(),t=Math.min(12,4+Math.floor(stage/3));
+  const o=one(lv()<3?['+','−']:['+','−','×','÷']),m=max(),t=Math.min(12,4+Math.floor(lv()/3));
   let a,b,c;
   const div=n=>{const d=[];for(let i=2;i<n;i++)if(n%i==0)d.push(i);return d.length?one(d):0};
   if(v===null){v=rnd(2,m);p=1}
@@ -73,7 +100,7 @@ function equation(v,p){
   return[a,o,b,'=',c];
 }
 function build(){
-  const want=Math.min(3+Math.ceil(stage/2),9);
+  const want=Math.min(3+Math.ceil(lv()/2),9);
   let best;
   for(let t=0;t<60&&(!best||best.eqs.length<want);t++){
     const g={},list=[];
@@ -102,16 +129,18 @@ function solvable(set){
   return !u.size;
 }
 function start(){
+  day=key(new Date());R=daily?seeded(day):Math.random;
+  $('redo').setAttribute('aria-label',daily?'Restart daily':'New puzzle');
   build();begin=score;lives=3;over=false;blanks=new Set();
-  const nums=Object.keys(cells).map(Number).filter(k=>typeof cells[k].v=='number').sort(()=>Math.random()-.5);
-  const want=Math.round(nums.length*(stage<=10?.4:.55));
+  const nums=Object.keys(cells).map(Number).filter(k=>typeof cells[k].v=='number').sort(()=>R()-.5);
+  const want=Math.round(nums.length*(lv()<=10?.4:.55));
   for(const k of nums)if(blanks.size<want&&solvable([...blanks,k]))blanks.add(k);
   bank=[...blanks].map(k=>cells[k].v).sort((a,b)=>a-b);
   sel=Math.min(...blanks);$('msg').textContent='Select an empty box, then tap the correct number';$('next').hidden=true;draw();
 }
 function draw(wrong){
   $('st').textContent=stage;$('sc').textContent=score;
-  $('diff').textContent=stage<=10?'Easy':stage<=25?'Medium':'Hard';
+  $('diff').textContent=daily?'Daily '+day+' | Streak '+dl.streak:stage<=10?'Easy':stage<=25?'Medium':'Hard';
   $('hearts').textContent='❤️'.repeat(lives);
   const keys=Object.keys(cells).map(Number),top=Math.min(...keys.map(k=>Math.floor(k/W)));
   const B=$('board');B.innerHTML='';
@@ -138,27 +167,47 @@ function place(n){
 function fill(n){
   blanks.delete(sel);cells[sel].done=true;bank.splice(bank.indexOf(n),1);$('msg').textContent='Correct!';
   if(blanks.size)sel=Math.min(...blanks);
+  else if(daily){over=true;const y=new Date();y.setDate(y.getDate()-1);
+    if(dl.last!=day){dl.streak=dl.last==key(y)?dl.streak+1:1;dl.last=day;score+=100;begin=score;
+      try{localStorage.setItem('cm-daily',JSON.stringify(dl))}catch(e){}save();$('msg').textContent='Daily complete! +100, streak '+dl.streak+' 🔥'}
+    else{score=begin;$('msg').textContent='Solved again. Come back tomorrow!'}
+    $('next').textContent='Home';$('next').hidden=false}
   else{over=true;score+=50;stage++;prof.won++;prof.best=Math.max(prof.best,stage);save();showProf();$('msg').textContent='Well done! Stage complete 🎉';$('next').textContent='Next stage';$('next').hidden=false}
   draw();
 }
 $('hint').onclick=()=>{if(!over){score=Math.max(0,score-5);fill(cells[sel].v)}};
 $('redo').onclick=()=>{score=begin;start()};
-$('next').onclick=start;
-$('reset').onclick=()=>{stage=1;score=0;save();start()};
+function goHome(){
+  $('normal').textContent='▶️ Play, Stage '+stage;
+  $('daily').textContent='📅 Daily Challenge'+(dl.last==key(new Date())?' ✓':'');
+  document.querySelector('main').className='home';
+}
+function play(d){
+  if(d!==daily||(d&&day!=key(new Date()))){if(!over)score=begin;daily=d;start()}
+  document.querySelector('main').className='';
+}
+$('normal').onclick=()=>play(false);
+$('daily').onclick=()=>play(true);
+$('back').onclick=goHome;
+$('next').onclick=()=>{if(daily&&!blanks.size)goHome();else start()};
+$('reset').onclick=()=>{daily=false;stage=1;score=0;save();start()};
 start();
 let prof={name:'',av:'🙂',best:1,won:0};
 try{Object.assign(prof,JSON.parse(localStorage.getItem('cm-profile')))}catch(e){}
 function showProf(){
   prof.best=Math.max(prof.best,stage);
   try{localStorage.setItem('cm-profile',JSON.stringify(prof))}catch(e){}
-  $('me').textContent=prof.av+' '+(prof.name||'My Profile');
+  $('me').innerHTML='<i>'+prof.av+'</i><span><span></span><small>View profile and stats</small></span>';
+  $('me').querySelector('span span').textContent=prof.name||'My Profile';
+  $('big').textContent=prof.av;
   $('av').innerHTML='';
   ['🙂','😎','🤓','🦁','🐯','🚀'].forEach(a=>{const b=document.createElement('button');b.textContent=a;b.className=a==prof.av?'on':'';b.onclick=()=>{prof.av=a;prof.name=$('nm').value.trim();showProf()};$('av').appendChild(b)});
-  $('stats').innerHTML='Current stage: '+stage+'<br>Best stage: '+prof.best+'<br>Stages completed: '+prof.won+'<br>Score: '+score;
+  $('stats').innerHTML=[['🎯 Best stage',prof.best],['✅ Completed',prof.won],['⭐ Score',score],['🔥 Daily streak',dl.streak]].map(x=>'<div><b>'+x[1]+'</b>'+x[0]+'</div>').join('');
 }
 $('me').onclick=()=>{$('nm').value=prof.name;showProf();$('prof').showModal()};
 $('close').onclick=()=>{prof.name=$('nm').value.trim();showProf();$('prof').close()};
 showProf();
+goHome();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
