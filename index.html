@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crossmath Genius</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#27365a">
@@ -112,11 +112,38 @@ main.home::before{content:"";position:fixed;inset:0;z-index:-1;background:radial
 .goods i{font:normal 1.8rem system-ui;width:54px;height:54px;border-radius:50%;background:#ffeeb5;color:#111;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .goods button{padding:4px 8px;font-size:.75rem;opacity:.75}
 .goods i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-body,button,input{font-family:Poppins,system-ui,sans-serif}
-h1,h2,h3,.big,.c,#bank button,header b{font-family:'Baloo 2',Poppins,system-ui,sans-serif}
+body,button,input{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3,.big,.c,#bank button,header b{font-family:Manrope,system-ui,sans-serif}
 .coin{display:inline-block;vertical-align:middle}nav svg{vertical-align:middle}#back svg{vertical-align:middle;width:22px;height:22px}
 .goods i,#av button{background:radial-gradient(circle at 35% 30%,#fff,#ffe08a 55%,#c98a12);box-shadow:inset 0 -3px 6px #0003,0 3px 6px #0004}
 .goods i:not([style]){border:0}
+#map{display:none}.map>#map{display:block}.map>:not(#map,nav,dialog){display:none}.map>nav{display:flex}.map>nav #t1{opacity:1}main.map{padding-bottom:160px}
+#path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:10px 0}
+#path .node{width:74px;height:74px;flex:none;border-radius:50%;padding:0;border:4px solid #fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 6px 0 #0004}
+.node b{font:800 1.4rem system-ui}.node small{font-size:.6rem}.node em{font-style:normal;font-size:.75rem;color:#5a3500}
+.k0{background:radial-gradient(circle at 35% 30%,#d8ffd0,#3fbf4a)}.k1{background:radial-gradient(circle at 35% 30%,#fff6c0,#f5bd14)}.k2{background:radial-gradient(circle at 35% 30%,#ffc4c0,#e5383b)}
+.node:disabled{opacity:.55}.node.now{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 10px #ffd45a99}}
+#go{position:fixed;left:16px;width:calc(100% - 32px);max-width:400px;margin:auto;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+html:root:root{color-scheme:dark;--bg:#0c142b;--card:#172343;--ink:#f3f0e6;--blank:#24365f;--tile:#f4e3ad;--num:#161b2e}
+body,button,input{font-family:Manrope,system-ui,sans-serif}h1{color:#f0c75e;letter-spacing:.5px}
+button{border-color:#f0c75e66}
+main.home::before{background:radial-gradient(circle at 80% 8%,#f0c75e2e,transparent 45%),linear-gradient(170deg,#1b2a52,#0c142b 70%);animation:none}
+#home>.bar:first-child{background:var(--card);color:var(--ink)}.lvc small{color:#8fd0ff}.lvc i{background:#0c142b}#coin{color:#f0c75e}
+#home #plus{background:transparent;border-color:#f0c75e66;color:#f0c75e}
+.dc{border:1px solid #f0c75e55;box-shadow:0 10px 30px #0006}
+#home #daily,.big,#home .big{background:linear-gradient(#f6d77e,#d9a62e);color:#161b2e;font-weight:800;box-shadow:none}
+#cont{background:var(--card)!important;color:#f0c75e!important;border:1px solid #f0c75e!important}
+.gear{align-self:flex-end;width:44px;height:44px;border-radius:50%;padding:0!important;display:flex;align-items:center;justify-content:center;color:#f0c75e!important;background:var(--card)!important;border:1px solid #f0c75e66!important;margin-bottom:-30px}
+nav{border-top:1px solid #f0c75e44}.home>nav #t1,.cal>nav #t2,.map>nav #t1,.aw>nav #t2{color:#f0c75e}
+#path .node{border-color:#0c142b;outline:2px solid #f0c75e66}#path .node.now{outline:3px solid #f0c75e}
+.tag{padding:3px 12px;border-radius:20px;color:#111;font-weight:800;font-size:.8rem}
+.c{border-radius:7px;border:1px solid #0c142b;font-size:clamp(1rem,4.6vw,1.3rem)}.b{background:var(--blank);color:#7dffa0}
+.sel{border:3px solid #f0c75e;box-shadow:0 0 10px #f0c75e}.no{background:#d9534f}
+#bank button{min-width:64px;padding:14px;border:0;border-bottom:4px solid #b58a2a;font-weight:800}
+.pop{animation:pop .25s}.shake{animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+#setbox{display:flex;flex-direction:column;gap:10px}#set{width:min(320px,92vw)}#set a{color:inherit}
 </style>
 </head>
 <body>
@@ -125,39 +152,46 @@ h1,h2,h3,.big,.c,#bank button,header b{font-family:'Baloo 2',Poppins,system-ui,s
 <h1 style="font-size:1.4rem;margin:4px">Crossmath Genius</h1>
 <div id="home">
 <div class="bar"><span class="top lvc"><em id="lvl"></em><span><small>★ <b id="xpt"></b></small><i><u id="xp"></u></i></span></span><span class="top"><span class="coin"></span><b id="coin"></b></span><button id="plus" aria-label="Open gold shop">+</button><button class="rnd" id="trophy" aria-label="Daily calendar"><svg viewBox="0 0 48 48" width="34"><path d="M13 10C2 8 4 24 18 25M35 10c11-2 9 14-5 15" fill="none" stroke="url(#au)" stroke-width="3.5"/><path d="M12 6h24c0 14-4 21-9 23l-1 6 5 4H17l5-4-1-6c-5-2-9-9-9-23Z" fill="url(#au)" stroke="#8a5a00"/><path d="M14 39h20l3 7H11Z" fill="url(#bs)"/><rect x="19" y="41" width="10" height="3" fill="url(#au)"/><path d="M17 9q0 12 5 17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/></svg></button>
 <div class="dc"><div><svg viewBox="0 0 32 32" width="76" height="76" aria-hidden="true"><path d="M8 1h7l4 12h-7ZM17 1h7l-4 12h-7Z" fill="url(#gr)"/><circle cx="16" cy="21" r="10" fill="url(#au)" stroke="#8a5a00"/><path d="m16 14 2 4.500 5 .500-3.800 3.300 1.200 4.900-4.400-2.700-4.400 2.700 1.200-4.900L9 19l5-.500Z" fill="#fff6bf" stroke="#a86f00" stroke-width=".6"/></svg></div><b>Daily Challenge</b><small id="today"></small><button id="daily">Play</button></div>
 <div style="margin-top:auto"><button class="big" id="cont">Continue Game</button><button class="big" id="normal"></button></div></div>
 <div id="cal"><div class="hero"><div class="bar"><button id="pm" aria-label="Previous month">‹</button><b id="mon"></b><button id="nm2" aria-label="Next month">›</button></div><button id="awb" aria-label="Awards"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="#fff" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v5M8 20h8"/></svg></button><div class="stage"><div class="sun"></div><div id="cup"></div></div><small id="cnt"></small></div>
 <div id="grid"></div><button class="big" id="cplay">Play</button></div>
 <div id="aw"><div class="bar"><button class="rnd" id="awx" aria-label="Back" style="margin:0">←</button><h2>Awards</h2><span style="width:48px"></span></div><div class="bar"><button class="rnd" id="yp" aria-label="Previous year" style="margin:0">‹</button><b id="yr"></b><button class="rnd" id="yn" aria-label="Next year" style="margin:0">›</button></div><div id="shelf"></div></div>
+<div id="map"><h2>Level Map</h2><div id="path"></div><button class="big" id="go"></button></div>
 <nav><button id="t1"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 14h20v14H6Z" fill="url(#au)"/><path d="M2 16 16 3l14 13Z" fill="url(#gr)"/><path d="M13 19h6v9h-6Z" fill="url(#bs)"/></svg><br>Main</button><button id="t2"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="4" fill="#fff" stroke="#888"/><path d="M3 10q0-4 4-4h18q4 0 4 4v4H3Z" fill="url(#gr)"/><path d="M9 3v7M23 3v7" stroke="#555" stroke-width="3" stroke-linecap="round"/><rect x="18" y="18" width="7" height="7" rx="1" fill="url(#gb)"/></svg><br>Daily</button><button id="t4"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 14h22v14H5Z" fill="url(#au)"/><path d="M3 7h26l2 7q-4 5-7 0-4 5-8 0-4 5-8 0-3 5-7 0Z" fill="url(#gr)"/><path d="M12 19h8v9h-8Z" fill="url(#gb)"/></svg><br>Shop</button><button id="t3"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="url(#gb)"/><path d="M3 30q1-12 13-12t13 12Z" fill="url(#gb)"/></svg><br>Profile</button></nav>
 <p style="margin:4px"><button id="me"></button></p>
 <header>
 <button hidden id="redo" aria-label="New puzzle">↻</button>
-<div>Stage<b id="st"></b></div><div>Score<b id="sc"></b></div>
+<div>Level<b id="st"></b></div><div>Score<b id="sc"></b></div>
 <button id="hint">Hint</button>
 </header>
 <div class="card"><div class="top"><span id="diff"></span><span id="hearts"></span></div><div id="board"></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="bank"></div>
-<p><button id="next" hidden></button> <button id="reset">Restart from Stage 1</button> <button id="back"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 14h20v14H6Z" fill="url(#au)"/><path d="M2 16 16 3l14 13Z" fill="url(#gr)"/><path d="M13 19h6v9h-6Z" fill="url(#bs)"/></svg> Home</button></p>
+<p><button id="next" hidden></button> <button id="reset">Restart from Level 1</button> <button id="back"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 14h20v14H6Z" fill="url(#au)"/><path d="M2 16 16 3l14 13Z" fill="url(#gr)"/><path d="M13 19h6v9h-6Z" fill="url(#bs)"/></svg> Home</button></p>
 <p><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
 </main>
 <dialog id="shop" aria-label="Gold shop"><div class="bar"><h2>Gold Shop</h2><b><span class="coin"></span> <span id="gold"></span></b><button id="shopx" aria-label="Close">✕</button></div>
 <button id="free">Claim 50 free coins</button><h3>Avatars</h3><div class="goods" id="sav"></div><h3>Frames</h3><div class="goods" id="sfr"></div><p><small>Preview only. Buying is coming soon.</small></p></dialog>
+<dialog id="set" aria-label="Settings"><div class="bar"><h2>Settings</h2><button id="setx" aria-label="Close">✕</button></div><div id="setbox"><button id="snd"></button><button id="vib"></button></div></dialog>
 <dialog id="prof"><h2>My Profile</h2><div id="big"></div>
 <input id="nm" maxlength="15" placeholder="Enter your name" aria-label="Name">
 <div id="av"></div><small>Frame</small><div id="fr"></div><div id="stats"></div><button id="close">Save</button></dialog>
 <script>
 const $=id=>document.getElementById(id),W=11,H=13;
 let stage=1,score=0,begin=0,cells,eqs,blanks,bank,sel,lives,over;
-try{const s=JSON.parse(localStorage.getItem('cm-save'));if(s){stage=s.stage||1;score=s.score||0}}catch(e){}
+let maxL=1,hints=3,bad=0,stars={};
+try{const s=JSON.parse(localStorage.getItem('cm-save'));if(s){stage=s.stage||1;score=s.score||0}else score=100;stars=JSON.parse(localStorage.getItem('cm-stars'))||{}}catch(e){}
+maxL=stage;
+const kind=n=>n%5==0?2:n<=10?0:n<=30?(n%5<3?0:1):(n%5==1?0:1),KN=['Easy','Normal','Hard'];
+const mult=()=>daily?1:stage<maxL?0:kind(stage)==2?2:1;
 let daily=false,R=Math.random,day='',dl={last:'',streak:0};
 try{Object.assign(dl,JSON.parse(localStorage.getItem('cm-daily')))}catch(e){}
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const lv=()=>daily?12:stage;
+const lv=()=>daily?12:[Math.min(stage,10),Math.min(Math.max(stage,11),25),Math.max(stage+10,16)][kind(stage)];
 function seeded(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=h+0x6D2B79F5>>>0;let x=Math.imul(h^h>>>15,h|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}}
-const save=()=>{try{localStorage.setItem('cm-save',JSON.stringify({stage,score}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cm-save',JSON.stringify({stage:maxL,score}))}catch(e){}};
 const rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),one=a=>a[rnd(0,a.length-1)];
 const max=()=>lv()<=10?12+lv():lv()<=25?30:50;
 // make a op b = c with value v at number position p
@@ -204,7 +238,7 @@ function solvable(set){
   return !u.size;
 }
 function start(){
-  day=daily?pick:key(new Date());R=daily?seeded(day):Math.random;
+  day=daily?pick:key(new Date());R=seeded(daily?day:'L'+stage);hints=3;bad=0;
   $('redo').setAttribute('aria-label',daily?'Restart daily':'New puzzle');
   build();begin=score;lives=3;over=false;blanks=new Set();
   const nums=Object.keys(cells).map(Number).filter(k=>typeof cells[k].v=='number').sort(()=>R()-.5);
@@ -214,16 +248,16 @@ function start(){
   sel=Math.min(...blanks);$('msg').textContent='Select an empty box, then tap the correct number';$('next').hidden=true;draw();
 }
 function draw(wrong){
-  $('st').textContent=stage;$('sc').textContent=score;
-  $('diff').textContent=daily?'Daily '+day+' | Streak '+dl.streak:stage<=10?'Easy':stage<=25?'Medium':'Hard';
+  $('st').textContent=stage;$('hint').textContent='Hint '+hints+' (20)';$('sc').textContent=score;
+  $('diff').className='k'+(daily?1:kind(stage))+' tag';$('diff').textContent=daily?'Daily '+day+' | Streak '+dl.streak:KN[kind(stage)]+(stage<maxL?' | Replay':'');
   $('hearts').innerHTML='<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 29C-6 15 6-2 16 9 26-2 38 15 16 29Z" fill="url(#gr)"/><ellipse cx="9" cy="10" rx="3.500" ry="2" fill="#fff9"/></svg>'.repeat(lives);
-  const keys=Object.keys(cells).map(Number),top=Math.min(...keys.map(k=>Math.floor(k/W)));
-  const B=$('board');B.innerHTML='';
+  const keys=Object.keys(cells).map(Number),row0=Math.min(...keys.map(k=>Math.floor(k/W)));
+  const B=$('board');B.innerHTML='';const xs=keys.map(k=>k%W),c0=Math.min(...xs),nc=Math.max(...xs)-c0+1;B.style.gridTemplateColumns='repeat('+nc+',minmax(0,46px))';B.style.gridAutoRows='min(46px,calc((100vw - 40px)/'+nc+'))';
   for(const k of keys){
     const gap=blanks.has(k),el=document.createElement(gap?'button':'div');
     el.className='c'+(gap||cells[k].done?' b':'')+(k===sel&&!over?' sel':'')+(k===wrong?' no':'');
     el.textContent=gap?'':cells[k].v;
-    el.style.gridArea=(Math.floor(k/W)-top+1)+' / '+(k%W+1);
+    el.style.gridArea=(Math.floor(k/W)-row0+1)+' / '+(k%W+1-c0);
     if(gap){el.setAttribute('aria-label','Empty box');el.onclick=()=>{sel=k;draw()}}
     B.appendChild(el);
   }
@@ -233,11 +267,11 @@ function draw(wrong){
 function place(n){
   if(over)return;
   if(cells[sel].v!==n){
-    lives--;$('msg').textContent='Wrong number';
+    lives--;bad++;$('msg').textContent='Wrong number';
     if(!lives){over=true;score=begin;$('msg').textContent='No hearts left, try again';$('next').textContent='Play again';$('next').hidden=false}
     return draw(sel);
   }
-  score+=10;fill(n);
+  score+=10*mult();fill(n);
 }
 function fill(n){
   blanks.delete(sel);cells[sel].done=true;bank.splice(bank.indexOf(n),1);$('msg').textContent='Correct!';
@@ -246,13 +280,23 @@ function fill(n){
     if(!dl.done.includes(day)){dl.done.push(day);
       if(day==key(new Date())){const p=y;dl.streak=dl.last==key(p)?dl.streak+1:1;dl.last=day}
       score+=100;begin=score;addTask();
-      try{localStorage.setItem('cm-daily',JSON.stringify(dl))}catch(e){}save();$('msg').textContent='Daily complete! +100 👑'}
+      try{localStorage.setItem('cm-daily',JSON.stringify(dl))}catch(e){}save();$('msg').textContent='Daily complete! +100'}
     else{score=begin;$('msg').textContent='Already solved. Try another day!'}
     $('next').textContent='Home';$('next').hidden=false}
-  else{over=true;addTask();score+=50;stage++;prof.won++;prof.best=Math.max(prof.best,stage);save();showProf();$('msg').textContent='Well done! Stage complete 🎉';$('next').textContent='Next stage';$('next').hidden=false}
+  else{over=true;addTask();score+=50*mult();const st=bad==0?3:bad==1?2:1;stars[stage]=Math.max(st,stars[stage]||0);
+    if(stage==maxL){maxL++;prof.won++;prof.best=Math.max(prof.best,maxL)}
+    try{localStorage.setItem('cm-stars',JSON.stringify(stars))}catch(e){}save();showProf();
+    $('msg').textContent='Level complete! '+'★'.repeat(st)+'☆'.repeat(3-st);$('next').textContent='Next level';$('next').hidden=false}
   draw();
 }
-$('hint').onclick=()=>{if(!over){score=Math.max(0,score-5);fill(cells[sel].v)}};
+$('hint').onclick=()=>{
+  if(over)return;
+  if(!hints){$('msg').textContent='No hints left for this puzzle';return}
+  if(begin<20){$('msg').textContent='You need 20 coins for a hint';return}
+  hints--;bad++;score-=20;begin-=20;
+  try{localStorage.setItem('cm-save',JSON.stringify({stage:maxL,score:begin}))}catch(e){}
+  fill(cells[sel].v);
+};
 $('redo').onclick=()=>{score=begin;start()};
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 dl.done=dl.done||(dl.last?[dl.last]:[]);
@@ -261,7 +305,7 @@ try{Object.assign(task,JSON.parse(localStorage.getItem('cm-task')))}catch(e){}
 function addTask(){const t=key(new Date());if(task.day!=t)task={day:t,n:0};task.n++;try{localStorage.setItem('cm-task',JSON.stringify(task))}catch(e){}}
 function goHome(){
   const n=new Date();
-  $('normal').textContent='New Game · Stage '+stage;
+  $('normal').textContent='Play Level '+maxL;
   const w=prof.won;$('lvl').textContent=Math.floor(w/3)+1;$('xp').style.width=(w%3)/3*100+'%';$('xpt').textContent=(w%3)*50+'/150';
   $('coin').textContent=score;if(played&&!daily)keep();
   const g=saved();$('cont').hidden=!g;
@@ -297,9 +341,9 @@ function trophy(m,gold,w){
   let extra='';
   if(m==2||m==5)extra=ball(70,14);
   if(m==6)extra=P('M60 30 69 52 93 54 75 70 81 94 60 81 39 94 45 70 27 54 51 52Z');
-  const top=m==4?ball(26,16):P(cup[c])+'<ellipse cx="60" cy="'+(c==0?24:20)+'" rx="'+[24,36,22][c]+'" ry="4" fill="'+f+'" stroke="#fff"/>'+(m==11?ball(14,4)+P('M46 23Q60 10 74 23Z'):'');
+  const maxL=m==4?ball(26,16):P(cup[c])+'<ellipse cx="60" cy="'+(c==0?24:20)+'" rx="'+[24,36,22][c]+'" ry="4" fill="'+f+'" stroke="#fff"/>'+(m==11?ball(14,4)+P('M46 23Q60 10 74 23Z'):'');
   const base=m==11?P('M38 134Q40 108 60 108T82 134Z')+'<rect x="34" y="132" width="52" height="22" rx="3" fill="url(#bs)"/>':m%2?'<path d="M42 122H78L84 154H36Z" fill="url(#bs)"/>':'<rect x="47" y="122" width="26" height="18" fill="url(#bs)"/><path d="M40 138H80L86 154H34Z" fill="url(#bs)"/>';
-  return '<svg viewBox="0 0 120 162" width="'+w+'" role="img" aria-label="'+M[m]+(gold?' golden':' silver')+' trophy"><ellipse cx="60" cy="156" rx="36" ry="4" fill="#0004"/>'+A(handle[h])+P(stem)+top+extra+base+'<rect x="47" y="141" width="26" height="10" rx="1" fill="'+f+'"/><text x="60" y="149" font-size="8" font-weight="bold" text-anchor="middle" fill="#222">'+M[m]+'</text></svg>';
+  return '<svg viewBox="0 0 120 162" width="'+w+'" role="img" aria-label="'+M[m]+(gold?' golden':' silver')+' trophy"><ellipse cx="60" cy="156" rx="36" ry="4" fill="#0004"/>'+A(handle[h])+P(stem)+maxL+extra+base+'<rect x="47" y="141" width="26" height="10" rx="1" fill="'+f+'"/><text x="60" y="149" font-size="8" font-weight="bold" text-anchor="middle" fill="#222">'+M[m]+'</text></svg>';
 }
 let year=new Date().getFullYear();
 function awards(){
@@ -322,20 +366,36 @@ function play(d){
   if(d!==daily||(d&&day!=pick)){if(!over)score=begin;daily=d;start()}
   document.querySelector('main').className='';
 }
-function saved(){try{const g=JSON.parse(localStorage.getItem('cm-game'));return g&&g.stage==stage?g:null}catch(e){return null}}
-function keep(){if(daily)return;try{over?localStorage.removeItem('cm-game'):localStorage.setItem('cm-game',JSON.stringify({stage,cells,eqs,blanks:[...blanks],bank,lives,sel,gain:score-begin}))}catch(e){}}
+function saved(){try{const g=JSON.parse(localStorage.getItem('cm-game'));return g&&g.stage<=maxL?g:null}catch(e){return null}}
+function keep(){if(daily)return;try{over?localStorage.removeItem('cm-game'):localStorage.setItem('cm-game',JSON.stringify({stage,cells,eqs,blanks:[...blanks],bank,lives,sel,gain:score-begin,hints,bad}))}catch(e){}}
 const show=()=>{played=true;document.querySelector('main').className=''};
 $('cont').onclick=()=>{
   const g=saved();if(!g)return;
-  if(daily||!played){if(played&&!over)score=begin;daily=false;({cells,eqs,bank,lives,sel}=g);blanks=new Set(g.blanks);begin=score;score+=g.gain;over=false;$('next').hidden=true;$('msg').textContent='Welcome back!';draw()}
+  if(daily||!played){if(played&&!over)score=begin;daily=false;({stage,cells,eqs,bank,lives,sel}=g);hints=g.hints??3;bad=g.bad||0;blanks=new Set(g.blanks);begin=score;score+=g.gain;over=false;$('next').hidden=true;$('msg').textContent='Welcome back!';draw()}
   show();
 };
-$('normal').onclick=()=>{if(!over&&(played||daily))score=begin;daily=false;start();show();keep()};
+function openMap(){
+  const box=$('path');box.innerHTML='';
+  for(let n=maxL+8;n>=1;n--){
+    const b=document.createElement('button'),k=kind(n),st=stars[n]||0;
+    b.className='node k'+k+(n==maxL?' now':'');b.disabled=n>maxL;b.style.transform='translateX('+Math.round(Math.sin(n*.9)*90)+'px)';
+    b.innerHTML='<b>'+n+'</b><small>'+(n>maxL?'<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg> ':'')+KN[k]+'</small><em>'+(n<maxL&&st?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</em>';
+    b.onclick=()=>playLevel(n);box.appendChild(b);
+  }
+  $('go').textContent='Play Level '+maxL;
+  document.querySelector('main').className='map';
+  box.querySelector('.now').scrollIntoView({block:'center'});
+}
+function playLevel(n){
+  if(!(played&&!daily&&!over&&stage==n)){if(!over&&(played||daily))score=begin;daily=false;stage=n;start()}
+  show();keep();
+}
+$('normal').onclick=openMap;$('go').onclick=()=>playLevel(maxL);
 $('bank').addEventListener('click',keep);$('hint').addEventListener('click',keep);
 $('free').onclick=()=>{
   const t=key(new Date());let last='';try{last=localStorage.getItem('cm-bonus')}catch(e){}
   if(last==t){$('free').textContent='Claimed today ✓';return}
-  score+=50;begin+=50;try{localStorage.setItem('cm-bonus',t);const v=JSON.parse(localStorage.getItem('cm-save'))||{stage,score:0};v.score+=50;localStorage.setItem('cm-save',JSON.stringify(v))}catch(e){}
+  score+=50;begin+=50;try{localStorage.setItem('cm-bonus',t);const v=JSON.parse(localStorage.getItem('cm-save'))||{stage:maxL,score:0};v.score+=50;localStorage.setItem('cm-save',JSON.stringify(v))}catch(e){}
   $('coin').textContent=score;$('gold').textContent=score;$('free').textContent='Claimed today ✓';
 };
 const card=(look,name,price)=>'<div>'+look+'<b>'+name+'</b><button disabled><span class="coin"></span> '+price+'</button></div>';
@@ -350,10 +410,10 @@ $('trophy').onclick=$('t2').onclick=openCal;
 $('t1').onclick=goHome;$('t3').onclick=()=>$('me').click();
 $('pm').onclick=()=>move(-1);$('nm2').onclick=()=>move(1);
 $('back').onclick=goHome;
-$('next').onclick=()=>{if(daily&&!blanks.size)goHome();else start()};
+$('next').onclick=()=>{if(daily&&!blanks.size)goHome();else{if(!daily&&!blanks.size)stage++;start()}};
 let sure=0;$('reset').onclick=()=>{const b=$('reset');
-  if(Date.now()-sure>4000){sure=Date.now();b.textContent='Tap again: coins and stage will reset';setTimeout(()=>b.textContent='Restart from Stage 1',4000);return}
-  sure=0;b.textContent='Restart from Stage 1';daily=false;stage=1;score=0;save();try{localStorage.removeItem('cm-game')}catch(e){}start()};
+  if(Date.now()-sure>4000){sure=Date.now();b.textContent='Tap again: coins and stage will reset';setTimeout(()=>b.textContent='Restart from Level 1',4000);return}
+  sure=0;b.textContent='Restart from Level 1';daily=false;stage=maxL=1;score=100;stars={};save();try{localStorage.removeItem('cm-stars')}catch(e){}try{localStorage.removeItem('cm-game')}catch(e){}start()};
 start();
 let prof={name:'',av:'🙂',best:1,won:0};
 try{Object.assign(prof,JSON.parse(localStorage.getItem('cm-profile')))}catch(e){}
@@ -361,7 +421,7 @@ const PIC={p1:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBA
 const face=a=>PIC[a]?'<img src="'+PIC[a]+'" alt="Photo avatar">':a;
 $('sav').insertAdjacentHTML('afterbegin',card('<i>'+face('p1')+'</i>','M Logo',1000)+card('<i>'+face('p2')+'</i>','My Photo',2000));
 function showProf(){
-  prof.best=Math.max(prof.best,stage);
+  prof.best=Math.max(prof.best,maxL);
   try{localStorage.setItem('cm-profile',JSON.stringify(prof))}catch(e){}
   $('me').innerHTML='<i class="f'+(prof.fr||0)+'">'+face(prof.av)+'</i><span><span></span><small>View profile and stats</small></span>';
   $('me').querySelector('span span').textContent=prof.name||'My Profile';
@@ -375,6 +435,21 @@ function showProf(){
 $('me').onclick=()=>{$('nm').value=prof.name;showProf();$('prof').showModal()};
 $('close').onclick=()=>{prof.name=$('nm').value.trim();showProf();$('prof').close()};
 showProf();
+let opt={snd:true,vib:true},ac;
+try{Object.assign(opt,JSON.parse(localStorage.getItem('cm-opt')))}catch(e){}
+function labels(){$('snd').textContent='Sound: '+(opt.snd?'On':'Off');$('vib').textContent='Vibration: '+(opt.vib?'On':'Off')}
+['snd','vib'].forEach(k=>$(k).onclick=()=>{opt[k]=!opt[k];try{localStorage.setItem('cm-opt',JSON.stringify(opt))}catch(e){}labels()});
+function tone(notes){if(!opt.snd)return;try{ac=ac||new AudioContext();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch(e){}}
+const flash=c=>{const B=$('board');B.classList.remove('pop','shake');void B.offsetWidth;B.classList.add(c)};
+const basePlace=place;
+place=function(n){
+  if(over)return;const l=lives;basePlace(n);
+  if(lives<l){tone([220,160]);flash('shake');if(opt.vib&&navigator.vibrate)navigator.vibrate(120)}
+  else{tone(over?[523,659,784,1047]:[660,880]);flash('pop')}
+};
+$('setbox').append($('reset'),document.querySelector('a[href="privacy.html"]'));
+$('reset').addEventListener('click',()=>{if(!sure){$('set').close();goHome()}});
+$('gear').onclick=()=>{labels();$('set').showModal()};$('setx').onclick=()=>$('set').close();
 goHome();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
